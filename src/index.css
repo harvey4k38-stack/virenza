@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0B0B0D;
+  --color-accent: #C0C0C0; /* Silver */
+  --color-chrome: linear-gradient(135deg, #a0a0a0 0%, #ffffff 50%, #a0a0a0 100%);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-bold;
+  }
+}
+
+.chrome-text {
+  background: linear-gradient(135deg, #a0a0a0 0%, #ffffff 50%, #a0a0a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.chrome-bg {
+  background: linear-gradient(135deg, #a0a0a0 0%, #ffffff 50%, #a0a0a0 100%);
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  @apply text-black transition-all duration-500;
+}
+
+.chrome-bg:hover {
+  background-position: 100% 100%;
+}
+
+.chrome-border {
+  border-image: linear-gradient(135deg, #a0a0a0 0%, #ffffff 50%, #a0a0a0 100%) 1;
+}
+
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-sm border border-white/10;
+}
+
+/* Custom scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
